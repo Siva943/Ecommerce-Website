@@ -27,9 +27,7 @@ __pycache__/
 Thumbs.db
 .DS_Store
 
-# Static files
-static/
-ProductImages/
+
 
 # Migrations
 */migrations/__pycache__/
