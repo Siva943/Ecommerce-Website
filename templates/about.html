@@ -1,0 +1,35 @@
+{% extends "index.html" %}
+
+{% block main %}
+<!-- About Section -->
+<section id="about" class="about section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <span>About<br></span>
+      <h2>About</h2>
+      <p></p>
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+      <div class="row gy-4">
+        <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
+          <img src="/static/assets/img/s1.png" class="img-fluid" alt="">
+          {% comment %} <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a> {% endcomment %}
+        </div>
+        <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
+          <h3>Smart Retail Query Management using the Gemini API </h3>
+          <p class="fst-italic">
+            Smart Retail Query Management using the Gemini API is a cutting-edge system that enhances retail operations through AI-powered query handling for efficient database interaction. It offers a comprehensive platform where administrators can manage products, monitor orders, handle payments, and oversee deliveries, all while benefiting from the Gemini API's automated query generation that reduces manual workload and increases accuracy. Users can register, log in, explore products, manage their carts, place orders, make secure payments, and track their order statuses. By integrating intelligent automation, the system significantly boosts operational efficiency and delivers a seamless, optimized shopping experience for both users and administrators.
+          </p>
+         
+        </div>
+      </div>
+
+    </div>
+
+  </section><!-- /About Section -->
+
+
+{% endblock %}

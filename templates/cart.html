@@ -1,0 +1,200 @@
+{% extends "home.html" %}
+{% block main %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 0;
+    }
+
+    .containr {
+      width: 100%;
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      background-color: #fff;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table th, table td {
+      padding: 15px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+
+    table th {
+      background-color: #0072ff;
+      color: white;
+      font-weight: bold;
+    }
+
+    table td img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-details {
+      padding-left: 20px;
+    }
+
+    .product-details h3 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .product-details h5 {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .product-details p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .quantity {
+      width: 60px;
+      padding: 5px;
+      text-align: center;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 2px solid #f1f1f1;
+    }
+
+    .cart-footer .total {
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .cart-footer .checkout-btn {
+      background-color: #0072ff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    .cart-footer .checkout-btn:hover {
+      background-color: #005fd1;
+    }
+
+    .remove-btn, .buy-btn {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+    }
+
+    .remove-btn {
+      background-color: #ff4d4d;
+      color: white;
+    }
+
+    .remove-btn:hover {
+      background-color: #cc0000;
+    }
+
+    .buy-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .buy-btn:hover {
+      background-color: #218838;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="containr">
+    {% if messages %}
+    {% for message in messages %}
+   <center> <p class="alert alert-success">{{message}}</p></center>
+    {% endfor %}
+    {% endif %}
+    <h1>Your Shopping Cart</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Product Details</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for i in cart %}
+        <tr>
+          <form method="POST" action="{% url 'buyproduct' i.id %}">
+            {% csrf_token %}
+            <td><img src="/{{ i.product.image }}" alt="Product Image"></td>
+            <td class="product-details">
+              <h3>{{ i.product.name }}</h3>
+              <h5>{{ i.product.brand }}</h5>
+              <p>{{ i.product.description }}</p>
+            </td>
+            <td>Rs {{ i.product.price }}</td>
+            <td>
+              <input type="number" name="qty" class="quantity" value="1" min="1">
+            </td>
+            <td class="button-group">
+              <button type="submit" class="buy-btn">Buy Now</button>
+          </form>
+
+              <!-- Optional Remove: Add logic in view to handle if needed -->
+          </form>
+             <a href="{% url 'removefromcart' i.id %}"> <button class="remove-btn" >Remove</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    
+  </div>
+</body>
+{% endblock %}

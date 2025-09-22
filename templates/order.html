@@ -1,0 +1,120 @@
+{% extends "home.html" %}
+{% block main %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirm Order</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0f0ff, #ffffff);
+      margin: 0;
+      padding: 0;
+    }
+
+    .containr {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      border-radius: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2b2b2b;
+      margin-bottom: 30px;
+    }
+
+    .order-info {
+      background-color: #f8fbff;
+      border-left: 6px solid #0072ff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+
+    .order-info p {
+      margin: 10px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      color: #444;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #f7f7f7;
+      font-size: 15px;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #0072ff;
+      background-color: #fff;
+      outline: none;
+    }
+
+    button[type="submit"] {
+      background-color: #0072ff;
+      color: white;
+      font-size: 18px;
+      padding: 14px 0;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #005fd1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="containr">
+    <h1>Confirm Your Order</h1>
+
+    <div class="order-info">
+      <p><strong>Product:</strong> {{ name }}</p>
+      <p><strong>Quantity:</strong> {{ qty }}</p>
+      <p><strong>Price per Item:</strong> Rs {{ price }}</p>
+      <p><strong>Total:</strong> Rs {{ total }}</p>
+    </div>
+
+    <form method="POST" action="{% url 'order' id %}">
+      {% csrf_token %}
+
+      <label for="name">Cardholder Name</label>
+      <input type="text" id="name" name="name" placeholder="e.g. Priya Mehta" required>
+
+      <label for="cardnumber">Card Number</label>
+      <input type="text" id="cardnumber" name="cardnumber" placeholder="XXXX-XXXX-XXXX-1234" required>
+
+      <label for="expdate">Expiration Date</label>
+      <input type="text" id="expdate" name="expdate" placeholder="MM/YY" required>
+
+      <label for="cvv">CVV</label>
+      <input type="text" id="cvv" name="cvv" placeholder="123" required>
+
+      <!-- Hidden values to match your view function -->
+      <input type="hidden" name="total" value="{{ total }}">
+      <input type="hidden" name="qty" value="{{ qty }}">
+
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+</body>
+{% endblock %}

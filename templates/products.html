@@ -1,0 +1,86 @@
+{% extends "home.html" %}
+{% block main %}
+
+
+<section id="portfolio" class="portfolio section">
+  {% if messages %}
+  {% for message in messages %}
+ <center> <p class="alert alert-success">{{message}}</p></center>
+  {% endfor %}
+  {% endif %}
+ 
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <div class="search-container" style="position: absolute; top: 20px; right: 20px; z-index: 999;">
+        {% if login == 'user' %}
+        <form action="{% url 'search' %}" method="GET" class="d-flex">
+
+        {% else %}
+        <form action="{% url 'search_products' %}" method="GET" class="d-flex">
+          {% endif %}
+          <input type="text" name="query" placeholder="Search products..." class="form-control" style="width: 250px; height: 40px;">
+          <button type="submit" class="btn btn-primary btn-sm ms-2" style="height: 40px;">Search</button>
+        </form>
+      </div>
+      <span>Products</span>
+      <h2>Products</h2>
+      {% comment %} <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> {% endcomment %}
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+      <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+        <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+          <li data-filter="*" class="filter-active">All</li>
+          <li data-filter=".Furniture">Furniture</li>
+          <li data-filter=".Electronics">Electronics</li>
+          <li data-filter=".Clothes">Clothes</li>
+          <li data-filter=".Shoes">Shoes</li>
+        </ul><!-- End Portfolio Filters -->
+
+        <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+          {% if products %}
+            {% for i in products %}
+                
+           
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item {{ i.category }}">
+              <img src="/{{ i.image }}" class="img-fluid" alt="{{ i.name }}" style="height: 250px;">
+              <div class="portfolio-info">
+                <h4>{{ i.name }}</h4>
+                <p>Rs {{ i.price }}</p>
+                <p>{{ i.brand }}</p>
+            
+                <a href="/{{ i.image }}" title="{{ i.name }}" data-gallery="portfolio-gallery-app" class="glightbox preview-link">
+                  <i class="bi bi-zoom-in"></i>
+                </a>
+                <a href="{% url 'productdetails' i.id %}" title="More Details" class="details-link">
+                  <i class="bi bi-link-45deg"></i>
+                </a>
+            {% if login == 'admin' %}
+                <div class="mt-2 d-flex justify-content-center gap-2">
+                  <a href="{% url 'update' i.id %}"><button class="btn btn-primary btn-sm">Update</button></a>
+                  <a href="{% url 'delete' i.id %}"><button class="btn btn-danger btn-sm">Delete</button></a>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+              
+              
+              
+            
+                      {% endfor %}
+                      {% else %}
+
+                     <center> <p>No Data Found</p></center>
+                      {% endif %}
+          
+
+        </div><!-- End Portfolio Container -->
+
+      </div>
+
+    </div>
+
+  </section><!-- /Portfolio Section -->
+{% endblock %}

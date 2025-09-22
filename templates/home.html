@@ -1,0 +1,203 @@
+
+{% extends "index.html" %}
+{% block nav %}
+
+<style>
+  .cart-icon-link {
+    position: relative;
+    display: inline-block;
+    padding: 10px;
+    background-color: #f8b400;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease-in-out;
+    margin-left: 30px;
+}
+
+.cart-icon-link:hover {
+    background-color: #f57c00;
+    transform: scale(1.1); /* Enlarges the icon slightly on hover */
+}
+
+.cart-icon {
+    font-size: 2.5rem; /* Big cart icon */
+    color: white;
+   
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff0000;
+    color: white;
+    border-radius: 50%;
+    padding: 3px 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+</style>
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+      <a href="#" class="logo d-flex align-items-center me-auto">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <!-- <img src="/static/assets/img/logo.png" alt=""> -->
+        <h1 class="sitename">Smart Retail</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+            {% if login == 'admin' %}
+          <li><a href="{% url "home" %}">Home</a></li>
+          <li><a href="{% url "uploadproducts" %}">Add Products</a></li>
+          <li><a href="{% url "products" %}">Products</a></li>
+          <li><a href="{% url "vieworders" %}">View Orders</a></li>
+          
+          {% else %}
+          <li><a href="{% url "home" %}">Home</a></li>
+          <li><a href="{% url "products" %}">Products</a></li>
+          <li><a href="{% url "myorders" %}">My Orders</a></li>
+          {% endif %}
+          <li><a href="{% url "logout" %}">Logout</a></li>
+          
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      {% if login == 'user' %}
+        
+      <a href="{% url 'cart' %}" class="cart-icon-link">
+        <i class="bi bi-cart cart-icon"></i>
+        <!-- <span class="cart-count">{{count}}</span> Optional cart item count -->
+    </a>
+    {% endif %}
+
+
+    </div>
+  </header>
+  {% block main %}
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center" data-aos="fade-up">
+            <h1>Smart Retail Query Management using the Gemini API </h1>
+            <div class="d-flex">
+              <a href="#about" class="btn-get-started">Read More</a>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out" data-aos-delay="100">
+            <img src="/static/assets/img/hero-img.png" class="img-fluid animated" alt="">
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <span>About<br></span>
+        <h2>About</h2>
+        <p></p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row gy-4">
+          <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="100">
+            <img src="/static/assets/img/s1.png" class="img-fluid" alt="">
+            {% comment %} <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a> {% endcomment %}
+          </div>
+          <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="200">
+            <h3>Smart Retail Query Management using the Gemini API </h3>
+            <p class="fst-italic">
+              Smart Retail Query Management using the Gemini API is a cutting-edge system that enhances retail operations through AI-powered query handling for efficient database interaction. It offers a comprehensive platform where administrators can manage products, monitor orders, handle payments, and oversee deliveries, all while benefiting from the Gemini API's automated query generation that reduces manual workload and increases accuracy. Users can register, log in, explore products, manage their carts, place orders, make secure payments, and track their order statuses. By integrating intelligent automation, the system significantly boosts operational efficiency and delivers a seamless, optimized shopping experience for both users and administrators.
+            </p>
+           
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    
+<section id="portfolio" class="portfolio section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+      <span>Products</span>
+      <h2>Products</h2>
+      {% comment %} <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p> {% endcomment %}
+    </div><!-- End Section Title -->
+
+    <div class="container">
+
+      <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+        <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+          <li data-filter="*" class="filter-active">All</li>
+          <li data-filter=".Furniture">Furniture</li>
+          <li data-filter=".Electronics">Electronics</li>
+          <li data-filter=".Clothes">Clothes</li>
+          <li data-filter=".Shoes">Shoes</li>
+        </ul><!-- End Portfolio Filters -->
+
+        <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+            {% for i in products %}
+                
+           
+
+          <div class="col-lg-4 col-md-6 portfolio-item isotope-item {{i.category}}">
+            <img src="/{{i.image}}" class="img-fluid" alt="" style="height: 250px;">
+            <div class="portfolio-info">
+              <h4>{{i.name}}</h4>
+              <p>Rs {{i.price}}</p>
+              <p>{{i.brand}}</p>
+
+              <a href="/{{i.image}}" title="{{i.name}}" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+              <a href="{% url 'productdetails' i.id %}" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+            </div>
+          </div><!-- End Portfolio Item -->
+          {% endfor %}
+
+
+        </div><!-- End Portfolio Container -->
+
+      </div>
+
+    </div>
+
+  </section><!-- /Portfolio Section -->
+
+
+
+
+  </main>
+  {% endblock %}
+
+  <footer id="footer" class="footer">
+
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename"></strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        
+        Designed by <a href=""></a> Distributed by
+      </div>
+    </div>
+
+  </footer>
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  {% endblock %}
